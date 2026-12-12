@@ -24,7 +24,7 @@ jobs:
       contents: read
       checks: write # Reports the CLA check on the pull request and merge-group head.
       issues: write # Maintains the signing prompt.
-      pull-requests: read # Resolves the pull request of a triggering run.
+      pull-requests: write # Resolves the pull request of a triggering run.
     if: >-
       !github.event.repository.private
       && (
