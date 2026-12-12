@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: stella/.github/.github/workflows/provenance-update.yml@44f843221e7c2652dca6fd6c13e345ca96802bc9
+    uses: stella/.github/.github/workflows/provenance-update.yml@7d719a3632282d73b7b66d7e684abd3328879f87
     secrets:
       app_id: ${{ secrets.CHANGELOG_APP_ID }}
       app_private_key: ${{ secrets.CHANGELOG_APP_PRIVATE_KEY }}
