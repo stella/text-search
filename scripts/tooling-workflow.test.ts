@@ -45,6 +45,9 @@ test("pins ordinary runtimes and Hawk to the shared compiler", () => {
   const workflow = read(".github/workflows/ci.yml");
   expect(workflow).toContain(`toolchain: "${toolchainPolicy.rust}"`);
   expect(workflow).toContain(`HAWK_RUST_TOOLCHAIN: "${toolchainPolicy.rust}"`);
-  expect(read(".node-version").trim()).toBe("26.10.0");
+  expect(Bun.semver.satisfies(read(".node-version").trim(), "^26.15.1")).toBe(
+    true,
+  );
+  expect(workflow).toContain("node-version-file: .node-version");
   expect(readJson("stll-toolchain.json")).not.toHaveProperty("rustExceptions");
 });
