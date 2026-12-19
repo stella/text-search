@@ -118,7 +118,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: stella/.github/.github/actions/changeset-policy@7d719a3632282d73b7b66d7e684abd3328879f87
+      - uses: stella/.github/.github/actions/changeset-policy@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
         with:
           release-paths: |
             src/**
@@ -453,7 +453,7 @@ jobs:
         if: needs.check-changes.outputs.provenance-changed == 'true'
       - run: bun install --frozen-lockfile
         if: needs.check-changes.outputs.provenance-changed == 'true'
-      - uses: stella/.github/actions/provenance-check@7d719a3632282d73b7b66d7e684abd3328879f87
+      - uses: stella/.github/actions/provenance-check@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
         if: needs.check-changes.outputs.provenance-changed == 'true'
         with:
           provenance-version: v0.1.3
