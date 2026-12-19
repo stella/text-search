@@ -52,8 +52,8 @@
   },
   "dependencies": {
     "@stll/aho-corasick-wasm": "^2.0.4",
-    "@stll/fuzzy-search-wasm": "^1.4.3",
-    "@stll/regex-set-wasm": "^1.1.1"
+    "@stll/fuzzy-search-wasm": "^1.4.4",
+    "@stll/regex-set-wasm": "^1.1.2"
   },
   "peerDependencies": {
     "vite": ">=5 <10"
