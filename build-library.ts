@@ -1,3 +1,5 @@
+/// <reference types="bun-types" />
+
 import { rm } from "node:fs/promises";
 
 import wasmManifest from "./wasm/package.json" with { type: "json" };
