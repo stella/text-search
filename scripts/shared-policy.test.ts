@@ -171,28 +171,41 @@ test("delegates package quarantine enforcement with least privilege", () => {
   );
 });
 
+const engines = {
+  "aho-corasick": "2026-08-12T12:43:23.000Z",
+  "fuzzy-search": "2026-09-30T17:28:44.000Z",
+  "regex-set": "2026-08-12T12:43:30.000Z",
+};
+
 test("quarantines Bun scripts and crates.io dependencies", () => {
   expect(at(readJson("package.json"), "trustedDependencies")).toEqual([]);
   expect(read(".cargo/config.toml")).toBe(
     '[registry]\nglobal-min-publish-age = "5 days"\n',
   );
   const quarantine = read(".cargo/quarantine.toml");
-  for (const [name, timestamp] of [
-    ["stella-aho-corasick-core", "2026-08-12T12:43:23.000Z"],
-    ["stella-fuzzy-search-core", "2026-09-30T17:28:44.000Z"],
-    ["stella-regex-set-core", "2026-08-12T12:43:30.000Z"],
-  ]) {
+  for (const [engine, timestamp] of Object.entries(engines)) {
     expect(quarantine).toContain(
-      `"${name}", # quarantine-excluded-since: ${timestamp}`,
+      `"stella-${engine}-core", # quarantine-excluded-since: ${timestamp}`,
     );
   }
-  const manifest = read("crates/core/Cargo.toml");
-  for (const [name, version] of [
-    ["stella-aho-corasick-core", "2.0.3"],
-    ["stella-fuzzy-search-core", "1.4.2"],
-    ["stella-regex-set-core", "1.1.0"],
-  ]) {
-    expect(manifest).toContain(`${name} = "=${version}"`);
+  expect(read("crates/core/Cargo.toml")).not.toContain(
+    'git = "https://github.com/stella/',
+  );
+});
+
+test("native and browser engine floors match exact Rust pins", () => {
+  const native = readJson("package.json");
+  const browser = readJson("wasm/package.json");
+  const core = readToml("crates/core/Cargo.toml");
+  for (const engine of Object.keys(engines)) {
+    const name = `@stll/${engine}`;
+    const wasm = `${name}-wasm`;
+    const range = text(native, "dependencies", name);
+    expect(range, name).toMatch(/^\^\d+\.\d+\.\d+$/u);
+    expect(text(native, "devDependencies", wasm), wasm).toBe(range);
+    expect(text(browser, "dependencies", wasm), wasm).toBe(range);
+    expect(text(core, "dependencies", `stella-${engine}-core`), engine).toBe(
+      `=${range.slice(1)}`,
+    );
   }
-  expect(manifest).not.toContain('git = "https://github.com/stella/');
 });
