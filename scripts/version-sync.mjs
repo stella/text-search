@@ -1,11 +1,13 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url));
+import { $ } from "bun";
+
+const ROOT = path.resolve(import.meta.dir, "..");
 const VERSION_PATTERN =
   /^[0-9]+\.[0-9]+\.[0-9]+(?:-(?:alpha|beta|rc)\.[0-9]+)?$/;
 
@@ -29,52 +31,20 @@ function writeVersion(version) {
   fs.writeFileSync(repoPath("VERSION"), `${version}\n`);
 }
 
-function readCargoVersion() {
-  const manifest = fs.readFileSync(repoPath("Cargo.toml"), "utf8");
-  return manifest.match(
-    /\[workspace\.package\][\s\S]*?\nversion = "([^"]+)"\n/,
-  )?.[1];
+const cargoPath = repoPath("Cargo.toml");
+
+function readCargo() {
+  const cargo = Bun.TOML.parse(fs.readFileSync(cargoPath, "utf8"));
+  if (typeof cargo.workspace?.package?.version !== "string") {
+    throw new Error("Cargo.toml has no workspace.package version");
+  }
+  return cargo;
 }
 
 function readCargoLockVersion() {
-  const lockfile = fs.readFileSync(repoPath("Cargo.lock"), "utf8");
-  return lockfile.match(
-    /\[\[package\]\]\nname = "stella-text-search-core"\nversion = "([^"]+)"\n/,
-  )?.[1];
-}
-
-function writeCargoVersion(version) {
-  const manifestPath = repoPath("Cargo.toml");
-  const manifest = fs.readFileSync(manifestPath, "utf8");
-  const nextManifest = manifest.replace(
-    /(\[workspace\.package\][\s\S]*?\nversion = ")[^"]+("\n)/,
-    `$1${version}$2`,
-  );
-  if (nextManifest === manifest && readCargoVersion() !== version) {
-    throw new Error("Cargo.toml has no workspace.package version");
-  }
-  fs.writeFileSync(manifestPath, nextManifest);
-}
-
-function parseArgs() {
-  const [command, ...rest] = process.argv.slice(2);
-  const args = new Map();
-
-  for (let i = 0; i < rest.length; i += 1) {
-    const token = rest[i];
-    if (token === "--version" || token === "--tag") {
-      const value = rest[i + 1];
-      if (value == null) {
-        throw new Error(`Missing value for ${token}`);
-      }
-      args.set(token.slice(2), value);
-      i += 1;
-      continue;
-    }
-    throw new Error(`Unknown argument: ${token}`);
-  }
-
-  return { command, args };
+  const lock = Bun.TOML.parse(fs.readFileSync(repoPath("Cargo.lock"), "utf8"));
+  return lock.package.find(({ name }) => name === "stella-text-search-core")
+    ?.version;
 }
 
 function syncVersion(nextVersion) {
@@ -84,13 +54,19 @@ function syncVersion(nextVersion) {
   const root = readJson(rootPath);
   const wasm = readJson(wasmPath);
 
+  const cargo = readCargo();
+  cargo.workspace.package.version = nextVersion;
+  const manifest = Bun.TOML.stringify(cargo);
+  if (!Bun.deepEquals(cargo, Bun.TOML.parse(manifest))) {
+    throw new Error("Cannot serialize Cargo.toml without changing its values");
+  }
   writeVersion(nextVersion);
   root.version = nextVersion;
   wasm.version = nextVersion;
 
   writeJson(rootPath, root);
   writeJson(wasmPath, wasm);
-  writeCargoVersion(nextVersion);
+  fs.writeFileSync(cargoPath, manifest);
 }
 
 function describeMismatches(expectedVersion) {
@@ -111,7 +87,7 @@ function describeMismatches(expectedVersion) {
   if (wasm.version !== expectedVersion) {
     mismatches.push(`${wasmPath}: version=${wasm.version}`);
   }
-  const cargoVersion = readCargoVersion();
+  const cargoVersion = readCargo().workspace.package.version;
   if (cargoVersion !== expectedVersion) {
     mismatches.push(
       `${repoPath("Cargo.toml")}: workspace.package.version=${cargoVersion}`,
@@ -127,23 +103,33 @@ function describeMismatches(expectedVersion) {
   return mismatches;
 }
 
-function main() {
-  const { command, args } = parseArgs();
-
-  if (command !== "sync" && command !== "check") {
-    console.error(
-      "Usage: node scripts/version-sync.mjs <sync|check> [--version <semver>] [--tag <git-tag>]",
+async function main() {
+  const [command, ...args] = Bun.argv.slice(2);
+  if (command !== "sync" && command !== "check" && command !== "changeset") {
+    throw new Error(
+      "Usage: bun scripts/version-sync.mjs <changeset|sync|check> [--version <semver> | --tag <git-tag>]",
     );
-    process.exit(1);
   }
-
+  const { values } = parseArgs({
+    args,
+    options: { version: { type: "string" }, tag: { type: "string" } },
+  });
+  if (Object.keys(values).length > (command === "changeset" ? 0 : 1)) {
+    throw new Error("Specify a single version source");
+  }
   const version =
-    args.get("version") ?? args.get("tag")?.replace(/^v/, "") ?? readVersion();
-  if (!VERSION_PATTERN.test(version)) {
+    command === "changeset"
+      ? readJson(repoPath("package.json")).version
+      : (values.version ?? values.tag?.replace(/^v/, "") ?? readVersion());
+  if (typeof version !== "string" || !VERSION_PATTERN.test(version)) {
     throw new Error(`Invalid release version '${version}'`);
   }
-
-  if (command === "sync") {
+  if (command === "changeset") {
+    await $`cargo metadata --locked --no-deps --format-version 1`
+      .cwd(ROOT)
+      .quiet();
+  }
+  if (command !== "check") {
     syncVersion(version);
     return;
   }
@@ -158,4 +144,4 @@ function main() {
   }
 }
 
-main();
+await main();

@@ -6,7 +6,7 @@
 
 - `bun install`
 - `bun run lint`
-- `bun run typecheck` (`bun check --no-pretty --all --project=tsconfig.json`)
+- `bun run typecheck` (`bun check -i --no-pretty --all --project=tsconfig.json`)
 - `bun test`
 - `bun run test:runtime:bun`
 - `bun run test:runtime:node`
