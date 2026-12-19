@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.3
+
+### Patch Changes
+
+- [#245](https://github.com/stella/text-search/pull/245) [`ca87351`](https://github.com/stella/text-search/commit/ca873516a2828ecbaf7f8d203895ed78f58ae606) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Report all matching regular expression indices in membership queries regardless of regex chunk size.
+
 ## 2.0.2
 
 ### Patch Changes
