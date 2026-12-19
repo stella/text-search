@@ -35,7 +35,7 @@ test("preserves shared detector changes and domain checks", () => {
     "bun.lock",
     "bunfig.toml",
     "tsconfig.json",
-    "tsdown.config.ts",
+    "build-library.ts",
   ]) {
     expect(domain).toContain(`'${path}'`);
   }

@@ -1,0 +1,48 @@
+/// <reference types="bun-types" />
+
+import { rm } from "node:fs/promises";
+
+import wasmManifest from "./wasm/package.json" with { type: "json" };
+
+const browserEngines = Object.keys(wasmManifest.dependencies);
+const browserImports = new Set([
+  ...browserEngines,
+  ...Object.keys(wasmManifest.peerDependencies),
+]);
+
+for (const { outdir, entrypoints } of [
+  { outdir: "dist", entrypoints: ["src/index.ts"] },
+  { outdir: "wasm/dist", entrypoints: ["src/wasm.ts", "src/vite.ts"] },
+]) {
+  await rm(outdir, { recursive: true, force: true });
+  const result = await Bun.build({
+    entrypoints,
+    outdir,
+    target: "node",
+    packages: "external",
+    naming: "[name].mjs",
+    sourcemap: "linked",
+    dts: true,
+  });
+  if (outdir === "dist") continue;
+  for (const output of result.outputs) {
+    if (output.path.endsWith(".mjs")) {
+      for (const { path } of new Bun.Transpiler({ loader: "js" }).scanImports(
+        await output.text(),
+      )) {
+        if (!browserImports.has(path)) {
+          throw new Error(`Unexpected browser dependency: ${path}`);
+        }
+      }
+    }
+    if (!output.path.endsWith(".mts")) continue;
+    // Shared interfaces derive from native engines. Resolve their types from
+    // the equivalent browser dependencies so consumers need no native addons.
+    let types = await output.text();
+    for (const browser of browserEngines) {
+      const native = browser.replace(/-wasm$/u, "");
+      types = types.replaceAll(`from "${native}"`, `from "${browser}"`);
+    }
+    await Bun.write(output.path, types);
+  }
+}

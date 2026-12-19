@@ -228,7 +228,7 @@ cargo test --locked
 
 Run `bun run typecheck` to check types with `bun check --no-pretty --all --project=tsconfig.json`.
 Editors continue to use the TypeScript language service because Bun has no language server.
-tsdown generates declaration files with its oxc isolated-declarations generator, without a TypeScript compiler.
+Bun emits ESM bundles and declarations together. Browser declarations resolve engine types from the WASM packages.
 
 ## Built on
 

@@ -39,8 +39,8 @@
   },
   "scripts": {
     "check:toolchain": "stll-toolchain-check",
-    "build": "tsdown",
-    "build:js": "tsdown",
+    "build": "bun build-library.ts",
+    "build:js": "bun build-library.ts",
     "prepublishOnly": "bun run build",
     "test": "bun test",
     "perf:contracts": "bun scripts/contract-fixture-perf.mjs",
@@ -76,8 +76,6 @@
     "bun-types": "1.5.0",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2006",
-    "tsdown": "0.23.8",
-    "unrun": "^0.3.1",
     "vite": "8.4.1"
   },
   "engines": {
