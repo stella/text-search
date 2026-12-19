@@ -3,12 +3,11 @@ import { describe, expect, test } from "bun:test";
 import { mergeAndSelect } from "../src/merge";
 import type { Match } from "../src/types";
 
-const m = (pattern: number, start: number, end: number): Match => ({
-  pattern,
-  start,
-  end,
-  text: "x".repeat(end - start),
-});
+const m = (pattern: number, start: number, end: number): Match => {
+  const length = end - start;
+  if (length < 0) throw new RangeError("A match cannot end before it starts");
+  return { pattern, start, end, text: "x".repeat(length) };
+};
 
 describe("mergeAndSelect", () => {
   test("empty", () => {
