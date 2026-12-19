@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 
-import { library } from "@stll/oxlint-config";
+import { bunRules, bunTestRules, library } from "@stll/oxlint-config";
 import {
   portableSafetyPluginSpecifiers,
   portableSafetyRules,
@@ -17,7 +17,17 @@ test("uses shared library defaults and the complete portable safety pack", () =>
   expect(config).toEqual(
     library({
       jsPlugins: portableSafetyPluginSpecifiers,
-      rules: portableSafetyRules,
+      rules: {
+        ...bunRules,
+        ...portableSafetyRules,
+        "require-atomic-updates": "error",
+      },
+      overrides: [
+        {
+          files: ["**/*.{test,spec}.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+          rules: { ...portableSafetyRules, ...bunTestRules },
+        },
+      ],
     }),
   );
   for (const override of config.overrides) {
