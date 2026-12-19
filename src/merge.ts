@@ -18,26 +18,15 @@ export function mergeAndSelect(matches: Match[]): Match[] {
     return b.end - a.end || a.pattern - b.pattern;
   });
 
-  // Greedily select non-overlapping
-  const selected: Match[] = [];
+  // The write cursor never passes the current candidate. A selected
+  // nonempty span excludes its duplicates, while empty spans can repeat.
+  let selected = 0;
   let lastEnd = 0;
-  const previousSpan = { start: -1, end: -1 };
-
-  for (const m of matches) {
-    if (
-      m.start !== m.end &&
-      m.start === previousSpan.start &&
-      m.end === previousSpan.end
-    ) {
-      continue;
-    }
-    previousSpan.start = m.start;
-    previousSpan.end = m.end;
-    if (m.start >= lastEnd) {
-      selected.push(m);
-      lastEnd = m.end;
-    }
+  for (const match of matches) {
+    if (match.start < lastEnd) continue;
+    matches[selected++] = match;
+    lastEnd = match.end;
   }
-
-  return selected;
+  matches.length = selected;
+  return matches;
 }

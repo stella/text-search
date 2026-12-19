@@ -3,6 +3,30 @@ import { describe, expect, test } from "bun:test";
 import { TextSearch } from "../src";
 import { engineSlots } from "./engine-slots";
 
+test("mixed candidates preserve UTF-16 spans and replacement order", () => {
+  const search = new TextSearch([
+    { pattern: "čaj", literal: true, name: "term" },
+    { pattern: /\d{3}/, name: "digits" },
+    { pattern: "ča", literal: true },
+  ]);
+  const text = "😀 e\u0301 § čaj 742.\n".repeat(128);
+  const expected = Array.from(text.matchAll(/čaj|\d{3}/gu), (match) => {
+    const term = match[0] === "čaj";
+    return {
+      pattern: term ? 0 : 1,
+      name: term ? "term" : "digits",
+      start: match.index,
+      end: match.index + match[0].length,
+      text: match[0],
+    };
+  });
+
+  expect(search.findIter(text)).toEqual(expected);
+  expect(search.replaceAll(text, ["A", "B", "C"])).toBe(
+    "😀 e\u0301 § A B.\n".repeat(128),
+  );
+});
+
 describe("literal overlapStrategy all", () => {
   test("preserves every occurrence independent of insertion order", () => {
     const haystack = "ababa";
