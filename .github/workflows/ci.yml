@@ -54,7 +54,7 @@ jobs:
               - 'bun.lock'
               - 'bunfig.toml'
               - 'tsconfig.json'
-              - 'tsdown.config.ts'
+              - 'build-library.ts'
               - 'VERSION'
               - 'Cargo.toml'
               - 'Cargo.lock'
@@ -127,7 +127,7 @@ jobs:
             crates/core/Cargo.toml
             package.json
             wasm/package.json
-            tsdown.config.ts
+            build-library.ts
           generated-paths: |
             CHANGELOG.md
             VERSION
