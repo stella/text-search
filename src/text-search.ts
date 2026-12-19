@@ -357,17 +357,10 @@ export class TextSearch {
       );
     }
 
-    // Multi-engine: collect from all, remap in-place
-    const all: Match[] = [];
-    for (const engine of this.engines) {
-      const matches = engineFindCandidates(engine, haystack);
-      // In-place remapping avoids .map() allocation
-      for (const m of remapMatches(matches, engine)) {
-        all.push(m);
-      }
-    }
-
-    return finalizeMatches(all, this.overlapAll);
+    return finalizeMatches(
+      collectRemappedCandidates(this.engines, haystack),
+      this.overlapAll,
+    );
   }
 
   /** Which pattern indices matched (not where). */
@@ -408,14 +401,7 @@ export class TextSearch {
       }
       matches = remapMatches(engineFindIter(engine, haystack), engine);
     } else {
-      const all: Match[] = [];
-      for (const engine of this.engines) {
-        const candidates = engineFindCandidates(engine, haystack);
-        for (const m of remapMatches(candidates, engine)) {
-          all.push(m);
-        }
-      }
-      matches = mergeAndSelect(all);
+      matches = mergeAndSelect(collectRemappedCandidates(this.engines, haystack));
     }
 
     let result = "";
@@ -1109,29 +1095,40 @@ function finalizeMatches(matches: Match[], overlapAll: boolean): Match[] {
   return overlapAll ? sortAllMatches(matches) : mergeAndSelect(matches);
 }
 
-/**
- * Remap engine-local match indices to original
- * input indices and add names.
- */
+function collectRemappedCandidates(
+  engines: EngineSlot[],
+  haystack: string,
+): Match[] {
+  const all: Match[] = [];
+  for (const engine of engines) {
+    for (const match of engineFindCandidates(engine, haystack)) {
+      all.push(remapMatch(match, engine));
+    }
+  }
+  return all;
+}
+
 function remapMatches(matches: Match[], engine: EngineSlot): Match[] {
-  return matches.map((m) => {
-    const originalIdx = getOriginalPatternIndex(engine, m.pattern);
-    const name = engine.nameMap[m.pattern];
-    const result: Match = {
-      pattern: originalIdx,
-      start: m.start,
-      end: m.end,
-      text: m.text,
-    };
-    if (name !== undefined) {
-      result.name = name;
-    }
-    // Preserve edit distance from fuzzy matches
-    if (m.distance !== undefined) {
-      result.distance = m.distance;
-    }
-    return result;
-  });
+  return matches.map((match) => remapMatch(match, engine));
+}
+
+function remapMatch(m: Match, engine: EngineSlot): Match {
+  const originalIdx = getOriginalPatternIndex(engine, m.pattern);
+  const name = engine.nameMap[m.pattern];
+  const result: Match = {
+    pattern: originalIdx,
+    start: m.start,
+    end: m.end,
+    text: m.text,
+  };
+  if (name !== undefined) {
+    result.name = name;
+  }
+  // Preserve edit distance from fuzzy matches
+  if (m.distance !== undefined) {
+    result.distance = m.distance;
+  }
+  return result;
 }
 
 function getOriginalPatternIndex(engine: EngineSlot, pattern: number): number {

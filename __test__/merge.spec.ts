@@ -47,6 +47,20 @@ describe("mergeAndSelect", () => {
     ]);
   });
 
+  test("compacts dense overlaps in the candidate buffer", () => {
+    const matches: Match[] = [];
+    const expected: Match[] = [];
+    for (let start = 0; start < 1024; start += 4) {
+      const winner = Object.freeze(m(0, start, start + 3));
+      const empty = Object.freeze(m(1, start + 3, start + 3));
+      matches.push(m(2, start, start + 1), winner, m(3, start, start + 3), empty);
+      expected.push(winner, empty);
+    }
+
+    expect(mergeAndSelect(matches.reverse())).toBe(matches);
+    expect(matches).toEqual(expected);
+  });
+
   test("sorts by position", () => {
     const matches = [m(1, 5, 8), m(0, 0, 3)];
     const result = mergeAndSelect(matches);
