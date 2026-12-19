@@ -4087,7 +4087,10 @@ fn regex_slot_is_match(slot: &RegexSlot, haystack: &str) -> Result<bool> {
     return Ok(false);
   }
   if slot.prefilter_window_bytes.is_some() {
-    return Ok(!regex_slot_find_iter_packed_bytes(slot, haystack)?.is_empty());
+    return Ok(
+      !regex_slot_find_iter_packed_bytes_after_prefilter(slot, haystack)?
+        .is_empty(),
+    );
   }
   Ok(regex_slot_engine(slot)?.is_match(haystack))
 }
@@ -4161,12 +4164,12 @@ fn regex_slot_find_iter_packed_windowed(
       .find_iter_packed_bytes(haystack)
       .map_err(|error| Error::BuildRegex(error.to_string()));
   };
-  let hits = literal_prefilter_hit_ranges(prefilter, haystack)?;
+  let mut hits = literal_prefilter_hit_ranges(prefilter, haystack)?;
   if hits.is_empty() {
     return Ok(Vec::new());
   }
 
-  let windows = merged_prefilter_windows(haystack, &hits, radius);
+  let windows = merged_prefilter_windows(haystack, &mut hits, radius);
   if slot.prefilter_window_needs_full_context {
     return regex_slot_find_iter_packed_windowed_full_context(
       engine, haystack, &windows,
@@ -4268,9 +4271,12 @@ fn match_is_inside_prefilter_window(
   end: usize,
   windows: &[ByteWindow],
 ) -> bool {
+  // Disjoint windows have increasing ends. Only the first window ending
+  // at or after the match end can contain the entire span.
+  let index = windows.partition_point(|window| window.end < end);
   windows
-    .iter()
-    .any(|window| window.start <= start && end <= window.end)
+    .get(index)
+    .is_some_and(|window| window.start <= start)
 }
 
 fn match_offset(value: usize, peer: usize) -> Result<u32> {
@@ -4282,11 +4288,16 @@ fn match_offset(value: usize, peer: usize) -> Result<u32> {
 
 fn merged_prefilter_windows(
   haystack: &str,
-  hits: &[(usize, usize)],
+  hits: &mut [(usize, usize)],
   radius: usize,
 ) -> Vec<ByteWindow> {
+  // Overlapping cues can be reported in end order. A longer cue may
+  // begin before the last window or even bridge multiple windows.
+  if !hits.is_sorted_by_key(|hit| hit.0) {
+    hits.sort_unstable_by_key(|hit| hit.0);
+  }
   let mut windows = Vec::with_capacity(hits.len());
-  for (hit_start, hit_end) in hits {
+  for &(hit_start, hit_end) in hits.iter() {
     let start = floor_char_boundary(haystack, hit_start.saturating_sub(radius));
     let end = ceil_char_boundary(
       haystack,

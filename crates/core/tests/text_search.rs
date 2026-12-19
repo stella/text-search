@@ -2309,6 +2309,39 @@ proptest::proptest! {
   #![proptest_config(ProptestConfig::with_cases(48))]
 
   #[test]
+  fn nested_cues_preserve_the_entire_window(
+    parts in proptest::collection::vec(
+      proptest::prop_oneof![Just("#αβΩβδ"), Just("#αβ"), Just("#α"), Just("🦊")],
+      1..48,
+    ),
+    reverse in proptest::bool::ANY,
+  ) {
+    let haystack = parts.join(" ");
+    let mut cues = vec![String::from("β"), String::from("αβΩβδ")];
+    if reverse {
+      cues.reverse();
+    }
+    // The long cue bridges two disjoint β hits and extends both edges.
+    let starts = haystack.match_indices("#αβΩβδ")
+      .map(|(start, _)| u32::try_from(start.saturating_add(1)).unwrap())
+      .collect::<Vec<_>>();
+    for pattern in ["αβΩβδ", "(?<=#)α"] {
+      let mut regex = RegexPattern::new(pattern);
+      regex.lazy = true;
+      regex.prefilter_any.clone_from(&cues);
+      regex.prefilter_window_bytes = Some(0);
+      let search = TextSearch::new(
+        vec![PatternEntry::Regex(regex)],
+        TextSearchOptions::default(),
+      ).unwrap();
+      let matches = search.find_iter(&haystack).unwrap();
+      let actual = matches.iter().map(|found| found.start).collect::<Vec<_>>();
+      proptest::prop_assert_eq!(&actual, &starts);
+      proptest::prop_assert_eq!(search.is_match(&haystack).unwrap(), !starts.is_empty());
+    }
+  }
+
+  #[test]
   fn windowed_lazy_regex_matches_unbounded_for_generated_contexts(
     prefix in "[a-z ]{0,64}",
     middle in "[a-z ]{0,64}",
