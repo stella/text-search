@@ -591,6 +591,61 @@ describe("TextSearch", () => {
     expect(child.exitCode).toBe(0);
   });
 
+  test("literal boundaries filter candidates before overlap selection", () => {
+    // CJK delimits literals in both modes. Only ASCII mode treats an
+    // underscore as part of the word.
+    const edges = ["", " ", "😀", "東", "\u0301", "_", "a", "0", "é", "𐐀"];
+    textSearchTestHooks.setAsciiWholeWordMatchBudget(3);
+    for (const unicodeBoundaries of [false, true]) {
+      const blocks = new Set(
+        unicodeBoundaries ? ["a", "0", "é", "𐐀"] : ["a", "0", "_"],
+      );
+      for (const overlapStrategy of ["longest", "all"] as const) {
+        const search = new TextSearch(["ab", "ab cd"], {
+          allLiteral: true,
+          wholeWords: true,
+          unicodeBoundaries,
+          overlapStrategy,
+        });
+        for (const left of edges) {
+          for (const right of edges) {
+            // Place supplementary left edges across the ASCII scan window.
+            const prefix = "     " + left;
+            const text = `${prefix}ab cd${right}`;
+            const expected: Match[] = [];
+            if (!blocks.has(left)) {
+              const start = prefix.length;
+              if (blocks.has(right) || overlapStrategy === "all") {
+                expected.push({
+                  pattern: 0,
+                  start,
+                  end: start + 2,
+                  text: "ab",
+                });
+              }
+              if (!blocks.has(right)) {
+                expected.push({
+                  pattern: 1,
+                  start,
+                  end: start + 5,
+                  text: "ab cd",
+                });
+              }
+            }
+            expect(search.findIter(text)).toEqual(expected);
+            expect(search.isMatch(text)).toBe(expected.length > 0);
+            const winner = expected.at(-1);
+            expect(search.replaceAll(text, ["X", "Y"])).toBe(
+              winner === undefined
+                ? text
+                : prefix + (winner.pattern === 0 ? "X cd" : "Y") + right,
+            );
+          }
+        }
+      }
+    }
+  });
+
   test("ASCII whole-word filtering precedes longest selection", () => {
     const search = new TextSearch(["a", "a b"], {
       allLiteral: true,
@@ -930,7 +985,7 @@ describe("auto-optimization", () => {
 
   test("inferred prefixes preserve regex spans across Unicode boundaries", () => {
     const cases = [
-      { source: String.raw`AB\d+|\bČaj\b`, word: "Čaj" },
+      { source: "AB\\d+|\\bČaj\\b", word: "Čaj" },
       { source: "AB[0-9]+|東京", word: "東京" },
       { source: "AB(?:C|D)+|β", word: "β" },
       ...["?", "*", "{0,2}"].map((quantifier) => ({
