@@ -10,8 +10,8 @@ publish = false
 [dependencies]
 bon = "3.9.3"
 stella-aho-corasick-core = "=2.0.4"
-stella-fuzzy-search-core = "=1.4.3"
-stella-regex-set-core = "=1.1.1"
+stella-fuzzy-search-core = "=1.4.4"
+stella-regex-set-core = "=1.1.2"
 web-time = "1.1.0"
 
 [dev-dependencies]
