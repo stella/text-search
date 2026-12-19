@@ -239,7 +239,7 @@ describe("TextSearch", () => {
       /a*/,
       /b*/i,
       { pattern: "never", literal: true },
-    ] as const;
+    ] satisfies PatternEntry[];
     const expectedByHaystack = {
       "": [
         { pattern: 0, start: 0, end: 0 },
@@ -363,6 +363,12 @@ describe("TextSearch", () => {
     const randomInt = (upperBound: number) => {
       state = (state * 1_664_525 + 1_013_904_223) >>> 0;
       return (state >>> 8) % upperBound;
+    };
+    const pick = (items: string[]) => {
+      const item = items[randomInt(items.length)];
+      if (item === undefined)
+        throw new RangeError("Expected a nonempty sample");
+      return item;
     };
     const atoms = ["a", "A", "ab", "é", "𐐀", "_", " "];
     const haystackAtoms = [
@@ -490,13 +496,11 @@ describe("TextSearch", () => {
       const combination = `${options.overlapStrategy}/${options.wholeWords}/${options.unicodeBoundaries}/${"caseInsensitive" in options}`;
       for (let iteration = 0; iteration < casesPerCombination; iteration += 1) {
         textSearchTestHooks.setAsciiWholeWordMatchBudget(3);
-        const patterns = Array.from(
-          { length: 2 + randomInt(7) },
-          () => atoms[randomInt(atoms.length)],
+        const patterns = Array.from({ length: 2 + randomInt(7) }, () =>
+          pick(atoms),
         );
-        const haystack = Array.from(
-          { length: randomInt(14) },
-          () => haystackAtoms[randomInt(haystackAtoms.length)],
+        const haystack = Array.from({ length: randomInt(14) }, () =>
+          pick(haystackAtoms),
         ).join("");
         const replacements = patterns.map((_, index) => `<${index}>`);
 
