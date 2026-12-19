@@ -189,6 +189,38 @@ fn find_iter_reports_byte_offsets_with_utf16_edge_variant() {
 }
 
 #[test]
+fn overlapping_utf16_matches_index_the_original_text() {
+  let search = TextSearch::new(
+    ["😀", "😀e\u{301}東京", "e", "東京", "京😀"].map(PatternEntry::from),
+    TextSearchOptions {
+      overlap_strategy: OverlapStrategy::All,
+      all_literal: true,
+      ..TextSearchOptions::default()
+    },
+  )
+  .unwrap();
+  let text = "😀e\u{301}東京".repeat(32);
+  let bytes = search.find_iter(&text).unwrap();
+  let units = search.find_iter_utf16(&text).unwrap();
+  // Four matches per repetition and one crossing each pair of repetitions.
+  assert_eq!(bytes.len(), 159);
+  assert_eq!(bytes.len(), units.len());
+  for (found, converted) in bytes.iter().zip(&units) {
+    assert_eq!(found.pattern, converted.pattern);
+    assert_eq!(found.text, converted.text);
+    for (offset, actual) in
+      [(found.start, converted.start), (found.end, converted.end)]
+    {
+      let prefix = text.get(..usize::try_from(offset).unwrap()).unwrap();
+      assert_eq!(
+        usize::try_from(actual).unwrap(),
+        prefix.encode_utf16().count()
+      );
+    }
+  }
+}
+
+#[test]
 fn replace_all_slices_multibyte_haystack_by_bytes() {
   let search = TextSearch::new(
     vec![PatternEntry::from("ö")],
