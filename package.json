@@ -73,7 +73,7 @@
     "@stll/regex-set": "^1.1.0"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "1.0.1",
+    "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.1.0",
     "@stll/aho-corasick-wasm": "^2.0.3",
     "@stll/fuzzy-search-wasm": "^1.4.2",
