@@ -1,11 +1,10 @@
 #!/usr/bin/env bun
 
+import { $ } from "bun";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { parseArgs } from "node:util";
-
-import { $ } from "bun";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const VERSION_PATTERN =
