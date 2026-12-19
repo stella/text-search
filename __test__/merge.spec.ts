@@ -53,7 +53,12 @@ describe("mergeAndSelect", () => {
     for (let start = 0; start < 1024; start += 4) {
       const winner = Object.freeze(m(0, start, start + 3));
       const empty = Object.freeze(m(1, start + 3, start + 3));
-      matches.push(m(2, start, start + 1), winner, m(3, start, start + 3), empty);
+      matches.push(
+        m(2, start, start + 1),
+        winner,
+        m(3, start, start + 3),
+        empty,
+      );
       expected.push(winner, empty);
     }
 

@@ -401,7 +401,9 @@ export class TextSearch {
       }
       matches = remapMatches(engineFindIter(engine, haystack), engine);
     } else {
-      matches = mergeAndSelect(collectRemappedCandidates(this.engines, haystack));
+      matches = mergeAndSelect(
+        collectRemappedCandidates(this.engines, haystack),
+      );
     }
 
     let result = "";
