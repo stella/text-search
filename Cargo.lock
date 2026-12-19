@@ -212,9 +212,9 @@ dependencies = [
 
 [[package]]
 name = "fancy-regex"
-version = "0.19.2"
+version = "0.21.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d301f5bf187b3c295fce6468d3875037a0bccc5f6b151c63cac2f85babf21912"
+checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
 dependencies = [
  "bit-set 0.8.0",
  "regex-automata",
@@ -539,9 +539,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "stella-aho-corasick-core"
-version = "2.0.3"
+version = "2.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8f64b5e96dd183458d05bedc9dfe0ff8cc5057667ab43d2b8f93578127da297"
+checksum = "5e60c31e4124b32c2a474403b22f17f5fef7f8c54e930e8b676147c080a261ef"
 dependencies = [
  "bon",
  "daachorse",
@@ -550,9 +550,9 @@ dependencies = [
 
 [[package]]
 name = "stella-fuzzy-search-core"
-version = "1.4.2"
+version = "1.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7329767e3535dc06ca949cabcafadc1e2633a748c7da2a87ee12612ee4e9e73"
+checksum = "0cc7b03eb872a76fdb9cfea09f46a495fa667addedeefe545dbaa9550ad22175"
 dependencies = [
  "bon",
  "fst",
@@ -563,9 +563,9 @@ dependencies = [
 
 [[package]]
 name = "stella-regex-set-core"
-version = "1.1.0"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2965a314b09c68b09500871a9a2d8457c29872c9ee85b0df43ff8c8dfb2ff4bb"
+checksum = "c52befbf19bbca01ea3673adb588fe2ccba14a599fa49df324689379c6413451"
 dependencies = [
  "bon",
  "fancy-regex",
