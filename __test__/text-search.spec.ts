@@ -844,6 +844,21 @@ describe("TextSearch", () => {
     expect(named!.text).toBe("123");
   });
 
+  test("whichMatch agrees with independent queries across regex chunks", () => {
+    const patterns = [/a+/, "beta", /a{2}/, /a+/, /z+/];
+    for (const regexChunkSize of [1, 2, 4]) {
+      const search = new TextSearch(patterns, { regexChunkSize });
+      for (const text of ["aa beta", "a", "z", ""]) {
+        const expected = patterns.flatMap((pattern, index) =>
+          new TextSearch([pattern]).isMatch(text) ? [index] : [],
+        );
+        expect(search.whichMatch(text).toSorted((a, b) => a - b)).toEqual(
+          expected,
+        );
+      }
+    }
+  });
+
   test("whichMatch", () => {
     const ts = new TextSearch(["foo", "bar", "baz"]);
     const which = ts.whichMatch("foo and baz");

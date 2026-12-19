@@ -26,12 +26,16 @@ import type {
 } from "./entity-index-contract";
 import type { Match } from "./types";
 
-type Engine = {
+export type Engine = {
   isMatch: (haystack: string) => boolean;
   findIter: (haystack: string) => Match[];
 };
 
-type AhoEngine = Engine & {
+export type RegexEngine = Engine & {
+  whichMatch: (haystack: string) => Iterable<number>;
+};
+
+export type AhoEngine = Engine & {
   findOverlappingIter: (haystack: string) => Match[];
 };
 
@@ -47,7 +51,7 @@ type Engines = {
   RegexSet: new (
     patterns: RegexPatternEntry[],
     options?: RegexOptions,
-  ) => Engine;
+  ) => RegexEngine;
   EntityIndexBuilder: new (
     options: EntityIndexOptions,
   ) => EntityIndexBuilderEngine;

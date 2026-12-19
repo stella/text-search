@@ -1,6 +1,11 @@
 import type { ClassifiedPattern } from "./classify";
 import { classifyPatterns } from "./classify";
-import { getEngines } from "./engines";
+import {
+  type AhoEngine,
+  type Engine,
+  getEngines,
+  type RegexEngine,
+} from "./engines";
 import { mergeAndSelect } from "./merge";
 import type { Match, PatternEntry, TextSearchOptions } from "./types";
 
@@ -52,23 +57,13 @@ export const textSearchTestHooks = {
   },
 };
 
-/** Common engine interface for dispatch. */
-type Engine = {
-  isMatch: (haystack: string) => boolean;
-  findIter: (haystack: string) => Match[];
-};
-
-type OverlapEngine = Engine & {
-  findOverlappingIter: (haystack: string) => Match[];
-};
-
 /**
  * An engine instance with pattern index mapping.
  */
 type RegexSlot = {
   type: "regex";
-  rs?: Engine;
-  build?: (() => Engine) | undefined;
+  rs?: RegexEngine;
+  build?: (() => RegexEngine) | undefined;
   prefilter?: Engine | undefined;
   prefilterRegex?: RegExp | undefined;
   indexMap: number[];
@@ -78,7 +73,7 @@ type RegexSlot = {
 
 type AcSlot = {
   type: "ac";
-  ac: OverlapEngine;
+  ac: AhoEngine;
   indexMap: number[];
   nameMap: (string | undefined)[];
   identityMap?: true;
@@ -86,14 +81,14 @@ type AcSlot = {
   requiresOverlapSelection: boolean;
   longestLiteralLength: number;
   distinctLiteralCount: number;
-  isMatchAc?: OverlapEngine;
-  buildIsMatchAc: () => OverlapEngine;
+  isMatchAc?: AhoEngine;
+  buildIsMatchAc: () => AhoEngine;
 };
 
 type SplitAcSlot = {
   type: "split-ac";
   acs: {
-    ac: OverlapEngine;
+    ac: AhoEngine;
     patternOffset: number;
   }[];
   indexMap: number[];
@@ -368,7 +363,15 @@ export class TextSearch {
     const seen = new Set<number>();
 
     for (const engine of this.engines) {
-      // AC doesn't have whichMatch — use findIter
+      if (engine.type === "regex") {
+        if (!regexSlotPrefilterMatches(engine, haystack)) {
+          continue;
+        }
+        for (const pattern of getRegexSlotEngine(engine).whichMatch(haystack)) {
+          seen.add(getOriginalPatternIndex(engine, pattern));
+        }
+        continue;
+      }
       const matches = engineFindCandidates(engine, haystack);
       for (const m of matches) {
         const idx = getOriginalPatternIndex(engine, m.pattern);
@@ -749,7 +752,7 @@ function rejectEmptyLiteralPatterns(
   }
 }
 
-function getRegexSlotEngine(engine: RegexSlot): Engine {
+function getRegexSlotEngine(engine: RegexSlot): RegexEngine {
   if (engine.rs !== undefined) {
     return engine.rs;
   }

@@ -1593,6 +1593,16 @@ impl TextSearch {
   pub fn which_match(&self, haystack: &str) -> Result<Vec<u32>> {
     let mut matches = Vec::new();
     for engine in &self.engines {
+      if let EngineSlot::Regex(slot) = engine
+        && slot.prefilter_window_bytes.is_none()
+      {
+        if regex_prefilter_matches(slot, haystack)? {
+          for local in regex_slot_engine(slot)?.which_match(haystack) {
+            matches.push(mapped_pattern(&slot.index_map, local)?.1);
+          }
+        }
+        continue;
+      }
       matches.extend(
         engine_find_iter(engine, haystack)?
           .into_iter()
@@ -4537,6 +4547,23 @@ fn extend_fuzzy_matches(
   Ok(matches)
 }
 
+fn mapped_pattern(
+  index_map: &[u32],
+  local_pattern: u32,
+) -> Result<(usize, u32)> {
+  let pattern_index = usize::try_from(local_pattern).map_err(|_| {
+    Error::PatternIndexNotAddressable {
+      pattern: local_pattern,
+    }
+  })?;
+  let Some(pattern) = index_map.get(pattern_index).copied() else {
+    return Err(Error::PatternIndexNotAddressable {
+      pattern: local_pattern,
+    });
+  };
+  Ok((pattern_index, pattern))
+}
+
 fn remap_pattern(
   remap: &Remap<'_>,
   local_pattern: u32,
@@ -4553,16 +4580,7 @@ fn remap_pattern(
       if *identity {
         return Ok((local_pattern, None));
       }
-      let pattern_index = usize::try_from(local_pattern).map_err(|_| {
-        Error::PatternIndexNotAddressable {
-          pattern: local_pattern,
-        }
-      })?;
-      let Some(pattern) = index_map.get(pattern_index).copied() else {
-        return Err(Error::PatternIndexNotAddressable {
-          pattern: local_pattern,
-        });
-      };
+      let (pattern_index, pattern) = mapped_pattern(index_map, local_pattern)?;
       Ok((pattern, name_map.get(pattern_index).cloned().flatten()))
     }
   }
