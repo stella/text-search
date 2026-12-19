@@ -2001,6 +2001,50 @@ fn classify_patterns_preserves_metadata() {
 }
 
 #[test]
+fn inferred_prefixes_preserve_unicode_branches_and_offsets() {
+  for (pattern, word) in [
+    (r"AB\d+|\bČaj\b", "Čaj"),
+    ("AB[0-9]+|東京", "東京"),
+    ("AB(?:C|D)+|β", "β"),
+    ("AB😀?C", "ABC"),
+    ("AB😀*C", "ABC"),
+    ("AB😀{0,2}C", "ABC"),
+  ] {
+    let search = TextSearch::new(
+      vec![PatternEntry::from(pattern)],
+      TextSearchOptions::default(),
+    )
+    .unwrap();
+    let prefix = "😀 e\u{301} ";
+    let text = format!("{prefix}{word}!");
+    assert!(search.is_match(&text).unwrap());
+    let bytes = search.find_iter(&text).unwrap();
+    let units = search.find_iter_utf16(&text).unwrap();
+    assert_eq!(bytes.len(), 1);
+    assert_eq!(units.len(), 1);
+    let found = bytes.first().unwrap();
+    let utf16 = units.first().unwrap();
+    assert_eq!(found.text, word);
+    assert_eq!(utf16.text, word);
+    let through_word = format!("{prefix}{word}");
+    assert_eq!(usize::try_from(found.start).unwrap(), prefix.len());
+    assert_eq!(usize::try_from(found.end).unwrap(), through_word.len());
+    assert_eq!(
+      usize::try_from(utf16.start).unwrap(),
+      prefix.encode_utf16().count()
+    );
+    assert_eq!(
+      usize::try_from(utf16.end).unwrap(),
+      through_word.encode_utf16().count()
+    );
+    assert_eq!(
+      search.replace_all(&text, &[String::from("#")]).unwrap(),
+      format!("{prefix}#!")
+    );
+  }
+}
+
+#[test]
 fn case_insensitive_prefilter_uses_engine_case_folding() {
   // The inferred leading-literal prefilter for `(?i)search` must fold like the
   // regex engine. U+017F (long s) folds to `s` under Unicode simple case

@@ -633,7 +633,7 @@ function inferLeadingLiteralPrefilter(
     }
     if (ch === "\\") {
       const next = source[i + 1];
-      if (next === undefined || /[A-Za-z]/.test(next)) {
+      if (next === undefined || /[A-Za-z0-9]/.test(next)) {
         break;
       }
       literal += next;
@@ -647,13 +647,11 @@ function inferLeadingLiteralPrefilter(
     i++;
   }
 
-  if (source[i] === "|") {
-    return undefined;
-  }
-  if (source[i] === "?" || source[i] === "*") {
-    literal = literal.slice(0, -1);
-  } else if (source[i] === "{" && source.startsWith("{0", i)) {
-    literal = literal.slice(0, -1);
+  // A later branch can bypass the entire prefix. Leave ambiguous pipes
+  // (including grouped alternatives) to the regex engine.
+  if (source.includes("|", i)) return undefined;
+  if (source[i] === "?" || source[i] === "*" || source.startsWith("{0", i)) {
+    literal = literal.slice(0, safeSliceStart(literal, literal.length - 1));
   }
 
   return literal.length >= 2 ? { literal, caseInsensitive } : undefined;
