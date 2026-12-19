@@ -20,7 +20,7 @@ test("uses shared library defaults and the complete portable safety pack", () =>
       rules: portableSafetyRules,
     }),
   );
-  for (const override of config.overrides ?? []) {
+  for (const override of config.overrides) {
     for (const [rule, severity] of Object.entries(portableSafetyRules)) {
       expect(override.rules?.[rule]).toBe(severity);
     }

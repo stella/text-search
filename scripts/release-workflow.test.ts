@@ -60,7 +60,10 @@ test("delegates synchronized publishing with the guarded release contract", () =
 test("forwards release app credentials to every finalizer", () => {
   const jobs = workflow.matchAll(/^  ([A-Za-z_][A-Za-z0-9_-]*):\n/gm);
   const finalizers = [...jobs]
-    .map(([, name]) => readJob(name))
+    .map(([, name]) => {
+      if (name === undefined) throw new TypeError("Expected a job name");
+      return readJob(name);
+    })
     .filter((job) => job.includes("npm-version-finalize.yml@"));
 
   expect(finalizers.length).toBeGreaterThan(0);

@@ -226,7 +226,7 @@ cargo clippy --all-targets --locked
 cargo test --locked
 ```
 
-Run `bun run typecheck` to check types with `bun check --no-pretty --all --project=tsconfig.json`.
+Run `bun run typecheck` to check types with `bun check -i --no-pretty --all --project=tsconfig.json`.
 Editors continue to use the TypeScript language service because Bun has no language server.
 Bun emits ESM bundles and declarations together. Browser declarations resolve engine types from the WASM packages.
 
