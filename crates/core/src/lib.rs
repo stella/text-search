@@ -1563,14 +1563,21 @@ impl TextSearch {
   ///
   /// For consumers that index UTF-16 strings (e.g. a JavaScript boundary).
   /// Rust consumers should prefer [`find_iter`](Self::find_iter); this variant
-  /// costs one additional linear pass to remap byte offsets to UTF-16.
+  /// runs in time linear in the haystack plus the returned match text.
   pub fn find_iter_utf16(&self, haystack: &str) -> Result<Vec<Utf16Match>> {
     let matches = self.find_iter(haystack)?;
     let mut converter = ByteToUtf16Offset::new(haystack);
     let mut out = Vec::with_capacity(matches.len());
-    for found in matches {
-      let start = converter.find(haystack, byte_index(found.start))?;
-      let end = converter.find(haystack, byte_index(found.end))?;
+    let mut matches = matches.into_iter().peekable();
+    while let Some(found) = matches.next() {
+      let start = converter.find(byte_index(found.start))?;
+      // Starts are ordered, but an end can pass the next start. Advance a
+      // copy for that span so the shared cursor never needs to rewind.
+      let end = if matches.peek().is_some_and(|next| next.start < found.end) {
+        converter.clone().find(byte_index(found.end))?
+      } else {
+        converter.find(byte_index(found.end))?
+      };
       out.push(Utf16Match {
         pattern: found.pattern,
         start,
@@ -4803,9 +4810,9 @@ fn byte_index(value: u32) -> usize {
   usize::try_from(value).unwrap_or(usize::MAX)
 }
 
-/// Stateful byte to UTF-16 offset translator, used only on the UTF-16 edge path
-/// ([`TextSearch::find_iter_utf16`]). Same single forward pass with a
-/// backwards-move guard.
+/// Forward-only byte to UTF-16 offset translator. Cloning the string
+/// iterator copies its position without copying the haystack.
+#[derive(Clone)]
 struct ByteToUtf16Offset<'a> {
   char_indices: std::str::CharIndices<'a>,
   current_byte: usize,
@@ -4821,12 +4828,7 @@ impl<'a> ByteToUtf16Offset<'a> {
     }
   }
 
-  fn find(&mut self, haystack: &'a str, target: usize) -> Result<u32> {
-    if target < self.current_byte {
-      self.char_indices = haystack.char_indices();
-      self.current_byte = 0;
-      self.current_utf16 = 0;
-    }
+  fn find(&mut self, target: usize) -> Result<u32> {
     while self.current_byte < target {
       let Some((byte_pos, ch)) = self.char_indices.next() else {
         break;
