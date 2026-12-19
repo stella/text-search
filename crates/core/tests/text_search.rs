@@ -1593,6 +1593,35 @@ fn which_match_keeps_cross_engine_overlaps() {
 }
 
 #[test]
+fn which_match_keeps_all_regex_members_across_chunks() {
+  let patterns = vec![
+    PatternEntry::Regex(RegexPattern::new("a+")),
+    PatternEntry::from("beta"),
+    PatternEntry::Regex(RegexPattern::new("a{2}")),
+    PatternEntry::Regex(RegexPattern::new("a+")),
+    PatternEntry::Regex(RegexPattern::new("z+")),
+  ];
+  for size in [1, 2, 4] {
+    let options = TextSearchOptions {
+      regex_chunk_size: Some(size),
+      ..TextSearchOptions::default()
+    };
+    let artifacts =
+      TextSearch::prepare_artifacts(patterns.clone(), options).unwrap();
+    let direct = TextSearch::new(patterns.clone(), options).unwrap();
+    let prepared = TextSearch::with_prepared_artifacts(
+      patterns.clone(),
+      options,
+      &artifacts,
+    )
+    .unwrap();
+    for search in [direct, prepared] {
+      assert_eq!(search.which_match("aa beta").unwrap(), vec![0, 1, 2, 3]);
+    }
+  }
+}
+
+#[test]
 fn regex_chunking_matches_typescript_heuristics() {
   let patterns = (0..100)
     .map(|index| PatternEntry::from(format!(r"field{index}\s*:\s*\d+")))

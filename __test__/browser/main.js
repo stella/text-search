@@ -61,6 +61,11 @@ try {
     await import("@stll/text-search-wasm");
 
   // One pattern per engine: Aho-Corasick, RegexSet and FuzzySearch.
+  assertEqual(
+    "regex membership",
+    new TextSearch([/a+/, /a{2}/, /a+/]).whichMatch("aa"),
+    [0, 1, 2],
+  );
   const search = new TextSearch([
     { pattern: "s.r.o.", literal: true, name: "company-type" },
     /\b\d{2}\.\d{2}\.\d{4}\b/,
