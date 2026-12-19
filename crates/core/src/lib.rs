@@ -2769,7 +2769,7 @@ fn infer_leading_literal_prefilter(
       let Some((escaped, after_escape)) = char_at(pattern, next) else {
         break;
       };
-      if escaped.is_ascii_alphabetic() {
+      if escaped.is_ascii_alphanumeric() {
         break;
       }
       literal.push(escaped);
@@ -2786,7 +2786,9 @@ fn infer_leading_literal_prefilter(
   }
 
   let suffix = pattern.get(index..).unwrap_or_default();
-  if suffix.starts_with('|') {
+  // A later branch can bypass the prefix. Let the regex engine handle
+  // ambiguous pipes, including grouped alternatives.
+  if suffix.contains('|') {
     return None;
   }
   if suffix.starts_with('?')

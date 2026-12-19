@@ -928,6 +928,32 @@ describe("auto-optimization", () => {
     ).toEqual(["FR"]);
   });
 
+  test("inferred prefixes preserve regex spans across Unicode boundaries", () => {
+    const cases = [
+      { source: String.raw`AB\d+|\bČaj\b`, word: "Čaj" },
+      { source: "AB[0-9]+|東京", word: "東京" },
+      { source: "AB(?:C|D)+|β", word: "β" },
+      ...["?", "*", "{0,2}"].map((quantifier) => ({
+        source: `AB😀${quantifier}C`,
+        word: "ABC",
+      })),
+    ];
+    for (const { source, word } of cases) {
+      const search = new TextSearch([source]);
+      const text = `😀 e\u0301 ${word} / ${word}!`;
+      const native = regexOrFuzzyEngine(engineSlot(search, 0, "regex"));
+      const expected = native.findIter(text);
+      expect(expected).toHaveLength(2);
+      for (const { start, end } of expected) {
+        expect(text.slice(start, end)).toBe(word);
+      }
+      expect(search.findIter(text)).toEqual(expected);
+      expect(search.isMatch(text)).toBe(true);
+      expect(search.whichMatch(text)).toEqual([0]);
+      expect(search.replaceAll(text, ["#"])).toBe("😀 e\u0301 # / #!");
+    }
+  });
+
   test("pattern indices preserved after split", () => {
     const titles = Array.from({ length: 80 }, (_, i) => `t${i}`).join("|");
 
