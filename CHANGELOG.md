@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.2
+
+### Patch Changes
+
+- [#229](https://github.com/stella/text-search/pull/229) [`803d80e`](https://github.com/stella/text-search/commit/803d80e250c891b74f0902f02bc51fe29b3e353a) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Expose typed bundles to Bun AOT consumers for the native search and Vite plugin entries.
+
+- [#228](https://github.com/stella/text-search/pull/228) [`859d7bf`](https://github.com/stella/text-search/commit/859d7bf8c0fe18c956084ad2150c21cab9a0f3a9) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Build native and browser ESM packages with Bun and resolve browser declarations through the WASM engines.
+
+- [#234](https://github.com/stella/text-search/pull/234) [`b9891ca`](https://github.com/stella/text-search/commit/b9891cac04b26395e80c8968eaea0507556c85a1) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Reduce temporary allocations when combining matches from multiple search engines for search and replacement.
+
+- [#241](https://github.com/stella/text-search/pull/241) [`9d516b6`](https://github.com/stella/text-search/commit/9d516b6a1f1e754a044c65becd0e353fc4dd56b4) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Update the native, browser and Rust search engines to short-circuit whole-word and fuzzy presence checks and reduce copying in mixed regex searches.
+
+- [#244](https://github.com/stella/text-search/pull/244) [`99f43d5`](https://github.com/stella/text-search/commit/99f43d533dd3b4fbc4ca950fe581b2859961f5aa) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Refresh the native, browser and Rust search engines for independent regex matches and fuzzy queries.
+
+- [#233](https://github.com/stella/text-search/pull/233) [`8c33c30`](https://github.com/stella/text-search/commit/8c33c30d33ff5ff1bd7c90cd901cb326ee63434c) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Omit source maps from published native and browser packages. Stack traces now point to the distributed JavaScript.
+
+- [#243](https://github.com/stella/text-search/pull/243) [`bd5fb72`](https://github.com/stella/text-search/commit/bd5fb72235ddf81b0af9648048aee57aa11c4c00) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Preserve the full span of overlapping cues in Rust windowed regex searches and reduce the work required to check matches against disjoint windows.
+
+- [#209](https://github.com/stella/text-search/pull/209) [`8fc5805`](https://github.com/stella/text-search/commit/8fc58058e9c69639458f126d5183623fb3dbd625) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Apply the shared library lint rules to the search core; behaviour is unchanged.
+
+- [#235](https://github.com/stella/text-search/pull/235) [`a3498d4`](https://github.com/stella/text-search/commit/a3498d43038438df1793157877f7b5f59042089d) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Preserve matches on later regex alternatives and optional supplementary Unicode characters when inferring required prefixes.
+
 ## 2.0.1
 
 ### Patch Changes
