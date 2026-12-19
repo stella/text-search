@@ -25,10 +25,12 @@ test("repository workflows satisfy the installed shared toolchain guard", () => 
   });
   expect(result.status, result.stderr).toBe(0);
   const workflow = read(".github/workflows/ci.yml");
-  expect(workflow).toContain('HAWK_RUST_TOOLCHAIN: "1.100.0"');
-  expect(workflow).toContain('toolchain: "1.100.0"');
+  const policy = readJson("stll-toolchain.json");
+  const rust = text(policy, "cloud", "rust", "toolchain");
+  expect(workflow).toContain(`HAWK_RUST_TOOLCHAIN: "${rust}"`);
+  expect(workflow).toContain(`toolchain: "${rust}"`);
   expect(text(readJson("package.json"), "scripts", "rust:hawk")).toContain(
-    "cargo +1.100.0 hawk",
+    `cargo +${rust} hawk`,
   );
 }, 30_000);
 
