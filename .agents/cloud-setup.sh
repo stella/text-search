@@ -502,7 +502,7 @@ done
 )
 verify_shell_environment() {
   [[ -f '/etc/profile.d/stll-cloud.sh' && ! -L '/etc/profile.d/stll-cloud.sh' && "$(stat -c '%h:%u' '/etc/profile.d/stll-cloud.sh')" == 1:0 ]] || fail 'Managed shell environment is unavailable; run install'
-  [[ "$(sha256sum -- '/etc/profile.d/stll-cloud.sh' | cut -d ' ' -f1)" == '9e0a6dfc5ad3198f5bbd6798363ec8da76169c550028f1ec08d59e6e25a15f8f' ]] || fail 'Managed shell environment differs; run install'
+  [[ "$(sha256sum -- '/etc/profile.d/stll-cloud.sh' | cut -d ' ' -f1)" == '4c1794ff8012e3d20662e4e4741fb071cb76f4f265732545ebdf704054b5b668' ]] || fail 'Managed shell environment differs; run install'
 }
 
 
