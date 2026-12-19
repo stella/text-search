@@ -27,6 +27,14 @@
   "type": "module",
   "module": "dist/wasm.mjs",
   "types": "dist/wasm.d.mts",
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "lib": [
+      "esnext"
+    ]
+  },
   "exports": {
     ".": {
       "types": "./dist/wasm.d.mts",
@@ -34,6 +42,7 @@
       "default": "./dist/wasm.mjs"
     },
     "./vite": {
+      "aot": "./dist/vite.aot.mts",
       "types": "./dist/vite.d.mts",
       "import": "./dist/vite.mjs"
     }

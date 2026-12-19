@@ -1,7 +1,8 @@
 /// <reference types="bun-types" />
 
-import { rm } from "node:fs/promises";
+import { access, rm } from "node:fs/promises";
 
+import manifest from "./package.json" with { type: "json" };
 import wasmManifest from "./wasm/package.json" with { type: "json" };
 
 const browserEngines = Object.keys(wasmManifest.dependencies);
@@ -46,3 +47,7 @@ for (const { outdir, entrypoints } of [
     await Bun.write(output.path, types);
   }
 }
+
+// Bun can omit typed bundles while still emitting JS and declarations.
+await access(manifest.exports["."].aot);
+await access(`wasm/${wasmManifest.exports["./vite"].aot}`);
