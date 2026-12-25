@@ -5,7 +5,6 @@
 # are excluded so they're installable immediately after release.
 minimumReleaseAge = 432_000
 minimumReleaseAgeExcludes = [
-  "bun-types", # quarantine-expires: 2026-12-23T22:11:06.000Z
   # bun-types ships only declarations and must match the pinned Bun runtime.
   "@stll/oxlint-plugin", # quarantine-excluded-since: 2026-10-16T20:29:00.000Z
   "@stll/typescript-config", # quarantine-excluded-since: 2026-05-31T22:16:56.000Z
