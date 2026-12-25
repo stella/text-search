@@ -1592,6 +1592,41 @@ fn which_match_keeps_cross_engine_overlaps() {
   assert_eq!(search.which_match("abc").unwrap(), vec![0, 1]);
 }
 
+proptest::proptest! {
+  #![proptest_config(ProptestConfig::with_cases(512))]
+
+  #[test]
+  fn which_match_reports_every_pattern_that_matches_alone(
+    patterns in proptest::collection::vec("[abAB]{1,3}", 1..6),
+    haystack in "[abAB ]{0,16}",
+    whole_words in proptest::bool::ANY,
+    case_insensitive in proptest::bool::ANY,
+    all_literal in proptest::bool::ANY,
+    with_regex in proptest::bool::ANY,
+  ) {
+    let options = TextSearchOptions {
+      whole_words,
+      case_insensitive,
+      all_literal,
+      ..TextSearchOptions::default()
+    };
+    let mut entries: Vec<PatternEntry> =
+      patterns.iter().map(|value| PatternEntry::from(value.as_str())).collect();
+    if with_regex && !all_literal {
+      entries.insert(0, PatternEntry::Regex(RegexPattern::new("b+")));
+    }
+    let mut expected = Vec::new();
+    for (index, entry) in entries.iter().enumerate() {
+      let alone = TextSearch::new(vec![entry.clone()], options).unwrap();
+      if alone.is_match(&haystack).unwrap() {
+        expected.push(u32::try_from(index).unwrap());
+      }
+    }
+    let search = TextSearch::new(entries, options).unwrap();
+    proptest::prop_assert_eq!(search.which_match(&haystack).unwrap(), expected);
+  }
+}
+
 #[test]
 fn which_match_keeps_all_regex_members_across_chunks() {
   let patterns = vec![
