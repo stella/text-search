@@ -1603,6 +1603,20 @@ impl TextSearch {
         }
         continue;
       }
+      if let EngineSlot::Literal(slot) = engine {
+        let locals = slot
+          .engine
+          .which_match(haystack)
+          .map_err(|error| Error::BuildLiteral(error.to_string()))?;
+        if slot.identity_map {
+          matches.extend(locals);
+        } else {
+          for local in locals {
+            matches.push(mapped_pattern(&slot.index_map, local)?.1);
+          }
+        }
+        continue;
+      }
       matches.extend(
         engine_find_iter(engine, haystack)?
           .into_iter()
