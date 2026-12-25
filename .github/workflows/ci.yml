@@ -118,7 +118,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: stella/.github/.github/actions/changeset-policy@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
+      - uses: stella/.github/.github/actions/changeset-policy@47e71d31b98ea7d10389970b77dabc7ed754ca0c
         with:
           release-paths: |
             src/**
@@ -408,6 +408,13 @@ jobs:
         if: needs.check-changes.outputs.code-changed == 'true'
       - run: bun run build:js
         if: needs.check-changes.outputs.code-changed == 'true'
+      - name: Check declared imports
+        if: needs.check-changes.outputs.code-changed == 'true'
+        uses: stella/.github/.github/actions/npm-declared-imports@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+        with:
+          packages: |
+            .
+            wasm
       - name: npm consumer smoke
         if: needs.check-changes.outputs.code-changed == 'true'
         shell: bash
@@ -455,7 +462,7 @@ jobs:
         if: needs.check-changes.outputs.provenance-changed == 'true'
       - run: bun install --frozen-lockfile
         if: needs.check-changes.outputs.provenance-changed == 'true'
-      - uses: stella/.github/actions/provenance-check@1213d3f5eba28aa3c223dfc67b94fbd28b90d83b
+      - uses: stella/.github/actions/provenance-check@47e71d31b98ea7d10389970b77dabc7ed754ca0c
         if: needs.check-changes.outputs.provenance-changed == 'true'
         with:
           provenance-version: v0.1.3
