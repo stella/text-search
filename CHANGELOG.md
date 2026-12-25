@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.3
+
+### Patch Changes
+
+- [#245](https://github.com/stella/text-search/pull/245) [`ca87351`](https://github.com/stella/text-search/commit/ca873516a2828ecbaf7f8d203895ed78f58ae606) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Report all matching regular expression indices in membership queries regardless of regex chunk size.
+
+- [#249](https://github.com/stella/text-search/pull/249) [`5091b57`](https://github.com/stella/text-search/commit/5091b575e50a36f7e597ed320d6b058e322ae8d7) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Report matching literal patterns without collecting every match, and refresh the Aho-Corasick and regex engines.
+
 ## 2.0.2
 
 ### Patch Changes
