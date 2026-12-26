@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.4
+
+### Patch Changes
+
+- [#252](https://github.com/stella/text-search/pull/252) [`e53e8fd`](https://github.com/stella/text-search/commit/e53e8fdc84d6ce893ebd8f0006b42bb0439400f6) Thanks [@jan-kubica](https://github.com/jan-kubica)! - The search engines move to `@stll/aho-corasick` 2.1.1, `@stll/fuzzy-search` 1.4.5 and `@stll/regex-set` 1.1.4, with refreshed Rust dependencies.
+
 ## 2.0.3
 
 ### Patch Changes
