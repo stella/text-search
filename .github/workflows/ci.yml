@@ -118,7 +118,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: stella/.github/.github/actions/changeset-policy@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+      - uses: stella/.github/.github/actions/changeset-policy@3696140ee165bd795c038c15e48d33806a8856ac
         with:
           release-paths: |
             src/**
@@ -410,7 +410,7 @@ jobs:
         if: needs.check-changes.outputs.code-changed == 'true'
       - name: Check declared imports
         if: needs.check-changes.outputs.code-changed == 'true'
-        uses: stella/.github/.github/actions/npm-declared-imports@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+        uses: stella/.github/.github/actions/npm-declared-imports@3696140ee165bd795c038c15e48d33806a8856ac
         with:
           packages: |
             .
@@ -462,7 +462,7 @@ jobs:
         if: needs.check-changes.outputs.provenance-changed == 'true'
       - run: bun install --frozen-lockfile
         if: needs.check-changes.outputs.provenance-changed == 'true'
-      - uses: stella/.github/actions/provenance-check@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+      - uses: stella/.github/actions/provenance-check@3696140ee165bd795c038c15e48d33806a8856ac
         if: needs.check-changes.outputs.provenance-changed == 'true'
         with:
           provenance-version: v0.1.3

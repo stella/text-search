@@ -40,7 +40,7 @@ jobs:
       github.event_name != 'workflow_dispatch'
       || inputs.publish_to_npm != true
       || github.ref == 'refs/heads/main'
-    uses: stella/.github/.github/workflows/npm-version-preflight.yml@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+    uses: stella/.github/.github/workflows/npm-version-preflight.yml@3696140ee165bd795c038c15e48d33806a8856ac
     with:
       package-files: |
         package.json
@@ -70,7 +70,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint
 
-      - uses: stella/.github/actions/provenance-check@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+      - uses: stella/.github/actions/provenance-check@3696140ee165bd795c038c15e48d33806a8856ac
         with:
           provenance-version: v0.1.3
 
@@ -156,7 +156,7 @@ jobs:
       && (needs.preflight.outputs.already-released != 'true'
           && (github.event_name == 'push'
               || (inputs.publish_to_npm && github.ref == 'refs/heads/main')))
-    uses: stella/.github/.github/workflows/npm-version-finalize.yml@47e71d31b98ea7d10389970b77dabc7ed754ca0c
+    uses: stella/.github/.github/workflows/npm-version-finalize.yml@3696140ee165bd795c038c15e48d33806a8856ac
     with:
       package-files: |
         package.json
