@@ -51,9 +51,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@stll/aho-corasick-wasm": "^2.1.0",
-    "@stll/fuzzy-search-wasm": "^1.4.4",
-    "@stll/regex-set-wasm": "^1.1.3"
+    "@stll/aho-corasick-wasm": "^2.1.1",
+    "@stll/fuzzy-search-wasm": "^1.4.5",
+    "@stll/regex-set-wasm": "^1.1.4"
   },
   "peerDependencies": {
     "vite": ">=5 <10"
