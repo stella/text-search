@@ -5,18 +5,18 @@
     "": {
       "name": "@stll/text-search",
       "dependencies": {
-        "@stll/aho-corasick": "^2.1.0",
-        "@stll/fuzzy-search": "^1.4.4",
-        "@stll/regex-set": "^1.1.3",
+        "@stll/aho-corasick": "^2.1.1",
+        "@stll/fuzzy-search": "^1.4.5",
+        "@stll/regex-set": "^1.1.4",
       },
       "devDependencies": {
         "@changesets/changelog-github": "2.0.1",
         "@changesets/cli": "3.2.0",
-        "@stll/aho-corasick-wasm": "^2.1.0",
-        "@stll/fuzzy-search-wasm": "^1.4.4",
-        "@stll/oxlint-config": "7.0.1",
-        "@stll/oxlint-plugin": "0.10.1",
-        "@stll/regex-set-wasm": "^1.1.3",
+        "@stll/aho-corasick-wasm": "^2.1.1",
+        "@stll/fuzzy-search-wasm": "^1.4.5",
+        "@stll/oxlint-config": "7.0.3",
+        "@stll/oxlint-plugin": "0.11.0",
+        "@stll/regex-set-wasm": "^1.1.4",
         "@stll/typescript-config": "0.10.0",
         "@types/node": "26.6.12",
         "bun-types": "1.5.0",
@@ -156,57 +156,57 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.1", "", {}, "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw=="],
 
-    "@stll/aho-corasick": ["@stll/aho-corasick@2.1.0", "", { "optionalDependencies": { "@stll/aho-corasick-darwin-arm64": "2.1.0", "@stll/aho-corasick-darwin-x64": "2.1.0", "@stll/aho-corasick-linux-arm64-gnu": "2.1.0", "@stll/aho-corasick-linux-x64-gnu": "2.1.0", "@stll/aho-corasick-wasm32-wasi": "2.1.0", "@stll/aho-corasick-win32-x64-msvc": "2.1.0" } }, "sha512-M7IDarkejA+HOHgJCaPTWWhIWLaW1vydz4NYj/g1+mi5nowtBNFZTW/VS83EjCKXc9d6B67/y9ovuaiuIpHVpA=="],
+    "@stll/aho-corasick": ["@stll/aho-corasick@2.1.1", "", { "optionalDependencies": { "@stll/aho-corasick-darwin-arm64": "2.1.1", "@stll/aho-corasick-darwin-x64": "2.1.1", "@stll/aho-corasick-linux-arm64-gnu": "2.1.1", "@stll/aho-corasick-linux-x64-gnu": "2.1.1", "@stll/aho-corasick-wasm32-wasi": "2.1.1", "@stll/aho-corasick-win32-x64-msvc": "2.1.1" } }, "sha512-M1Dk6kzNuhT6U/aoKCgee7o+3Tq7f3+L6uu9PejfcBYQ1jrjInHr/3aOzejl875MJoQtkco2WfbzvIFjSAuphg=="],
 
-    "@stll/aho-corasick-darwin-arm64": ["@stll/aho-corasick-darwin-arm64@2.1.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-pRe48KDw9wW8GwgxtW1gvGuTRTB8q6Cjftez4RJBoRQmufdwcAP3zFHHENBxLea0We3YoG7fT9workiBG1lLdg=="],
+    "@stll/aho-corasick-darwin-arm64": ["@stll/aho-corasick-darwin-arm64@2.1.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-VEZOc41NCwQSA7w2CY69EFQTaIhgrXNvuLGFOY8rIWkeOpRyPalPYy72z6ulsAAxFGz6gq5sqEZ+eHMnXoPM9A=="],
 
-    "@stll/aho-corasick-darwin-x64": ["@stll/aho-corasick-darwin-x64@2.1.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-0U1JJSaScP/35Y1GUBS67bCMvn+m5EOIGP0sGMV0eWskUprlYnZKTIwYaEnMYLnQuf/npviGeSWmMpufedV3bw=="],
+    "@stll/aho-corasick-darwin-x64": ["@stll/aho-corasick-darwin-x64@2.1.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-Z6octanthOYM3C00hdtSTU1dKNJd4tp/Fr+z5YIReB/Jb7lZmRWr03iz0vLV+dA1FNCsWTjIxBz1Pba1D/X6UA=="],
 
-    "@stll/aho-corasick-linux-arm64-gnu": ["@stll/aho-corasick-linux-arm64-gnu@2.1.0", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-yNyXDstOtUWcfdaAs0y5c54xafbFt/WwEpWLogqmvfR/dmVQpEmfL7kggSeVNxi05wdUTqHTKFh7Tx7BdPamLA=="],
+    "@stll/aho-corasick-linux-arm64-gnu": ["@stll/aho-corasick-linux-arm64-gnu@2.1.1", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-ind777J36bLOp2GMbugOjBhiCJUsd4yatZVWb0lVhjqTujbABoNsZXyIyuTdxnR80tUt65DuqUaaO47ay661qg=="],
 
-    "@stll/aho-corasick-linux-x64-gnu": ["@stll/aho-corasick-linux-x64-gnu@2.1.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-SB26eTDtplsieH2Sts+AWZLn/YY0DUh9Lh187+iVZQ21ndUvMwK3u/BjhvAuEdx/CZRkkj7cGRZR9HpfxHrsxg=="],
+    "@stll/aho-corasick-linux-x64-gnu": ["@stll/aho-corasick-linux-x64-gnu@2.1.1", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-JskB7Oojv3s4N36Y3qHZhOPFbbO/TYHGEXEMM6euMvxeyg/mT5K4F2l/aNZpS6l1hLsumPiCqArlpmVv3CV9MQ=="],
 
-    "@stll/aho-corasick-wasm": ["@stll/aho-corasick-wasm@2.1.0", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-nEYD3Sa940cZE1495gOluoNmEZlXWcBavJXwlP1YqFNBXpgpnwc4ISsMWxs/c4Wgq1Bdz43gfd74IzQjqblrlw=="],
+    "@stll/aho-corasick-wasm": ["@stll/aho-corasick-wasm@2.1.1", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-2ZcJG2jkRke8YbJPDh297mzrj3bzHIDlfGpFwVAkKWDXeWfIPMYVaBks3dTFyFV9oxjzJfKYfk7pQTqCfImovQ=="],
 
-    "@stll/aho-corasick-wasm32-wasi": ["@stll/aho-corasick-wasm32-wasi@2.1.0", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-7c1i9t8EHem8nl+wX5yrBMWo5eRqLHB3gIJ3fM8A/4viZFGOIvxETr7CRMjRY7h0xS8zGh1i64f4cIi37nNueA=="],
+    "@stll/aho-corasick-wasm32-wasi": ["@stll/aho-corasick-wasm32-wasi@2.1.1", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-0jDFg/z1VYA3gTgxmlrf2Bg1LJz651NseZHddiAmLqcZb3EP8q1hKM1VjBGGc7MTxM+Cmcqo3FVQrGzfH/mdYQ=="],
 
-    "@stll/aho-corasick-win32-x64-msvc": ["@stll/aho-corasick-win32-x64-msvc@2.1.0", "", { "os": "win32", "cpu": "x64" }, "sha512-xANF8hy2W0I4sZtSwsEQkCfRJroMNQwdmIF/0/GLIQdwbcfZPQUPX39J+0KYXWpbM0HO7Of1s1+d3z584zEgBg=="],
+    "@stll/aho-corasick-win32-x64-msvc": ["@stll/aho-corasick-win32-x64-msvc@2.1.1", "", { "os": "win32", "cpu": "x64" }, "sha512-ChSme/V5lduXf5n+b39WYyaYYbvPQMXmkjHCQK/FV+0Lbz1ywjwZrN2x5h8Exa0VBdaucn6zxHI6UYEY1zJYfw=="],
 
-    "@stll/fuzzy-search": ["@stll/fuzzy-search@1.4.4", "", { "optionalDependencies": { "@stll/fuzzy-search-darwin-arm64": "1.4.4", "@stll/fuzzy-search-darwin-x64": "1.4.4", "@stll/fuzzy-search-linux-arm64-gnu": "1.4.4", "@stll/fuzzy-search-linux-x64-gnu": "1.4.4", "@stll/fuzzy-search-wasm32-wasi": "1.4.4", "@stll/fuzzy-search-win32-x64-msvc": "1.4.4" } }, "sha512-BIY+YPxO0jvH3FVKzgpJsEhXhC6tPRP1Yrpf5FwrySDqGda3uBS2f0Bt2Veyr1IuURNSffMTKraXIRngjDonPw=="],
+    "@stll/fuzzy-search": ["@stll/fuzzy-search@1.4.5", "", { "optionalDependencies": { "@stll/fuzzy-search-darwin-arm64": "1.4.5", "@stll/fuzzy-search-darwin-x64": "1.4.5", "@stll/fuzzy-search-linux-arm64-gnu": "1.4.5", "@stll/fuzzy-search-linux-x64-gnu": "1.4.5", "@stll/fuzzy-search-wasm32-wasi": "1.4.5", "@stll/fuzzy-search-win32-x64-msvc": "1.4.5" } }, "sha512-8l2CBYlZ5sGUz8eRgOHZLBMTIwmngPuKR9NQjbGvHEmweUqWYTbZIZDI0NkkPYwAEorGjsknflniRoLiZY/UlA=="],
 
-    "@stll/fuzzy-search-darwin-arm64": ["@stll/fuzzy-search-darwin-arm64@1.4.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-OE4xbfwrBA1p0rjQO2bJVMAW9iPsFHhCgrFid0lGlPoea08GmpYoDh0uQFE/E6PIZBMeh4BQnvQXB+xOzwKfPA=="],
+    "@stll/fuzzy-search-darwin-arm64": ["@stll/fuzzy-search-darwin-arm64@1.4.5", "", { "os": "darwin", "cpu": "arm64" }, "sha512-nGZZkkqdR5qb2k9/pNzsWnT9D/5gcVKiX47b9SwFXEoBVZmfbvEGMk+yCfpahncqh4kkSkTIf6ogJUdVVH2hFQ=="],
 
-    "@stll/fuzzy-search-darwin-x64": ["@stll/fuzzy-search-darwin-x64@1.4.4", "", { "os": "darwin", "cpu": "x64" }, "sha512-z9bYXQJyshuXVVcllRRHc/s/qzqz0xQnW8/3QwXmrT5dUcSK1rpM04qImsfMAOZxCwmUzFhhkDTfdWJyQcJIVg=="],
+    "@stll/fuzzy-search-darwin-x64": ["@stll/fuzzy-search-darwin-x64@1.4.5", "", { "os": "darwin", "cpu": "x64" }, "sha512-zeJG6314R3Qm5gvJtP4Ec7k382+6DsWiTvekREZV4nvswImm1nguhheGok5of+WeM2JQndd57jjaBGqu0EQypQ=="],
 
-    "@stll/fuzzy-search-linux-arm64-gnu": ["@stll/fuzzy-search-linux-arm64-gnu@1.4.4", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-5N6ElBiBpKsXZRcbUK1PUvPsFy6vrqvT+pkAgNd142ytlga7uIMu6BYyca2Nd054yeyqLltmPkVTI4QNW7deMg=="],
+    "@stll/fuzzy-search-linux-arm64-gnu": ["@stll/fuzzy-search-linux-arm64-gnu@1.4.5", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-Shvuw6ElGwihgrjy1h6rM8t7PebNu8BIJ9gW2+rzcGicUGs5T3Z74t1gQAUZB9lM21MadqOFeqiZjIz8c2UOcA=="],
 
-    "@stll/fuzzy-search-linux-x64-gnu": ["@stll/fuzzy-search-linux-x64-gnu@1.4.4", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-dKVFXZQmhMmVp3MOQkNzpcKb4kwrc+PcWHzlhLLi9AUtkPhs/uAIYJBRbFGhOl7eyIbmMzNhihXKyI69dPM6yA=="],
+    "@stll/fuzzy-search-linux-x64-gnu": ["@stll/fuzzy-search-linux-x64-gnu@1.4.5", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-ccyrdUNhi7YwGJ59cETZMG56Aa1JI3KlOuaVg6Iv3lFCY3ImaEmY4VFvOtGP6XH/Z4UCqy/R6PZF5baAuxp4BQ=="],
 
-    "@stll/fuzzy-search-wasm": ["@stll/fuzzy-search-wasm@1.4.4", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-V3s3hJGbHubFpQQm5zmN0bJ+JnFf1aCvyH10zI15zWZ1yS/3fSHNNNKo4dAU4hhhN8KAMx9bgmf9KG7AFIiqTw=="],
+    "@stll/fuzzy-search-wasm": ["@stll/fuzzy-search-wasm@1.4.5", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-x0SRHKifvTfdmdtt5GyYZN1ZAAmMgxdW7zLrZ8eWmWtOh05cEXOTuLl8AH4+iXn5DV5szHCZn4pKY+ZGjsXBgg=="],
 
-    "@stll/fuzzy-search-wasm32-wasi": ["@stll/fuzzy-search-wasm32-wasi@1.4.4", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-0jBwJHw6DjMZlYTi+Jar/xv9WlaRXw65QeOn4Zfqux5+ps+5J5m9rCAF7x4rvpQNmIwFnOpwdLe7pEiWh1cUdg=="],
+    "@stll/fuzzy-search-wasm32-wasi": ["@stll/fuzzy-search-wasm32-wasi@1.4.5", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-AUMaPF18PhazIwi4DQZqZybhXoWQNKQbXPmob5HINpsUmLC/h/T+IJ2SH25xn/Hg77hR3Vcxid5QUuU5XgmqEg=="],
 
-    "@stll/fuzzy-search-win32-x64-msvc": ["@stll/fuzzy-search-win32-x64-msvc@1.4.4", "", { "os": "win32", "cpu": "x64" }, "sha512-lNPCy0FnX9sYx7+7GT5rVKvln2Bv2xNhnw0W4uDn+PijbnbOQAVyPCUBhIV9vY/GcZB53QakwFZIZHSud7ZAng=="],
+    "@stll/fuzzy-search-win32-x64-msvc": ["@stll/fuzzy-search-win32-x64-msvc@1.4.5", "", { "os": "win32", "cpu": "x64" }, "sha512-lcnCIC/1YAli1s9rvs6w375v5dKzB17Xt4Mec8fPAwXOhKGclrS15lfxHeE8TGw1g+hHML1eh8pB7eZ7+nk49A=="],
 
-    "@stll/oxlint-config": ["@stll/oxlint-config@7.0.1", "", { "dependencies": { "@changesets/assemble-release-plan": "7.1.0", "@changesets/config": "4.1.0", "@changesets/read": "1.1.0", "@manypkg/get-packages": "3.1.0", "acorn": "8.19.2", "oxc-parser": "0.163.0", "picomatch": "4.0.7", "semver": "7.8.6", "smol-toml": "1.9.1", "yaml": "2.9.1" }, "peerDependencies": { "vite": "8.3.5 || 8.3.7 || 8.4.1 || 8.4.2 || 8.4.3 || 8.4.4" }, "optionalPeers": ["vite"], "bin": { "stll-dependabot": "dist/dependabot-cli.mjs", "stll-quarantine": "dist/quarantine-cli.mjs", "stll-cloud-setup": "dist/cloud-setup-cli.mjs", "stll-rust-policy": "dist/rust-policy-cli.mjs", "stll-engine-support": "dist/engine-support-cli.mjs", "stll-consumer-compat": "dist/consumer-compat-cli.mjs", "stll-toolchain-check": "dist/toolchain-check-cli.mjs", "stll-typecheck-probe": "dist/typecheck-probe-cli.mjs", "stll-publish-contract": "dist/publish-contract-cli.mjs", "stll-toolchain-changed": "dist/toolchain-changed-cli.mjs", "stll-normalize-wasi-loaders": "dist/wasi-loader-normalizer-cli.mjs" } }, "sha512-o53sFKlBT7gqzOqkneJEblQDN9CKPZnJFAJ5Cn2SlPvgMzONkJPx0kJj/aQc8smb2IkRdoBQoNEkwbSgsQs1XA=="],
+    "@stll/oxlint-config": ["@stll/oxlint-config@7.0.3", "", { "dependencies": { "@changesets/assemble-release-plan": "7.1.0", "@changesets/config": "4.1.0", "@changesets/read": "1.1.0", "@manypkg/get-packages": "3.1.0", "acorn": "8.19.2", "oxc-parser": "0.163.0", "picomatch": "4.0.7", "semver": "7.8.6", "smol-toml": "1.9.1", "yaml": "2.9.1" }, "peerDependencies": { "vite": "8.3.5 || 8.3.7 || 8.4.1 || 8.4.2 || 8.4.3 || 8.4.4" }, "optionalPeers": ["vite"], "bin": { "stll-dependabot": "dist/dependabot-cli.mjs", "stll-quarantine": "dist/quarantine-cli.mjs", "stll-cloud-setup": "dist/cloud-setup-cli.mjs", "stll-rust-policy": "dist/rust-policy-cli.mjs", "stll-engine-support": "dist/engine-support-cli.mjs", "stll-consumer-compat": "dist/consumer-compat-cli.mjs", "stll-toolchain-check": "dist/toolchain-check-cli.mjs", "stll-typecheck-probe": "dist/typecheck-probe-cli.mjs", "stll-publish-contract": "dist/publish-contract-cli.mjs", "stll-toolchain-changed": "dist/toolchain-changed-cli.mjs", "stll-normalize-wasi-loaders": "dist/wasi-loader-normalizer-cli.mjs" } }, "sha512-dNlUe1VArH23n8TMRmylXSFHsSTTfzv5xCv/cMvPLyow+24mfhcKYNNubuKd0ZiuTwH7pOCPSb1/8mnrZ1yV8A=="],
 
-    "@stll/oxlint-plugin": ["@stll/oxlint-plugin@0.10.1", "", { "dependencies": { "oxc-parser": "0.163.0" }, "peerDependencies": { "@oxlint/plugins": ">=1.93.0 <2" }, "bin": { "stll-lint-baseline": "dist/baseline-cli.mjs" } }, "sha512-z2y+M7nPLITV8j7HWH60dw4Yucc2h1Wbx5NQjHrgXV7mhUmXWROX80jXGMaUsCBkm50qNPQtGWFp5pAVVOg2Eg=="],
+    "@stll/oxlint-plugin": ["@stll/oxlint-plugin@0.11.0", "", { "dependencies": { "oxc-parser": "0.163.0" }, "peerDependencies": { "@oxlint/plugins": ">=1.93.0 <2" }, "bin": { "stll-lint-baseline": "dist/baseline-cli.mjs" } }, "sha512-ff2K7oXtgtlXgaxM93w+a98IDt0tyiK0iuFEYTuefqy0qoS7wtt5/pMzNKKQyNgiEpzIpC/lR2/whN+wjyNJwA=="],
 
-    "@stll/regex-set": ["@stll/regex-set@1.1.3", "", { "optionalDependencies": { "@stll/regex-set-darwin-arm64": "1.1.3", "@stll/regex-set-darwin-x64": "1.1.3", "@stll/regex-set-linux-arm64-gnu": "1.1.3", "@stll/regex-set-linux-x64-gnu": "1.1.3", "@stll/regex-set-wasm32-wasi": "1.1.3", "@stll/regex-set-win32-x64-msvc": "1.1.3" } }, "sha512-vk+slPYc1JJnfDFd+KtGMJwC9CdzFx2HdLTRiwn0AlCTavySAiGdw6vrcq4xhNbOL0JDJp1F9u6h8BV2FuHuww=="],
+    "@stll/regex-set": ["@stll/regex-set@1.1.4", "", { "optionalDependencies": { "@stll/regex-set-darwin-arm64": "1.1.4", "@stll/regex-set-darwin-x64": "1.1.4", "@stll/regex-set-linux-arm64-gnu": "1.1.4", "@stll/regex-set-linux-x64-gnu": "1.1.4", "@stll/regex-set-wasm32-wasi": "1.1.4", "@stll/regex-set-win32-x64-msvc": "1.1.4" } }, "sha512-JbtiqPE9XZRHfAC6dAcFdKixUmLKNkP1wvsIg0nblBrozsyHezzZFtotQsht0k0Ari0QtmMjXYyUyVdA8CpITw=="],
 
-    "@stll/regex-set-darwin-arm64": ["@stll/regex-set-darwin-arm64@1.1.3", "", { "os": "darwin", "cpu": "arm64" }, "sha512-0gDgReLe3ezc113NyipDaCpCcrYmb/k1YB7HHK61iElk+fhJRPyrzNADxDEfVCX6Z4ZGQBligw+50gQbVHwO1Q=="],
+    "@stll/regex-set-darwin-arm64": ["@stll/regex-set-darwin-arm64@1.1.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-bZDyxak+KadRXQN7nDonNP2xcRYiPgV8YRmfvbP8XluFr6XmHgUY7WYjVE4pPFvm0qeX0Cq8jqBkUUE5Ub82dA=="],
 
-    "@stll/regex-set-darwin-x64": ["@stll/regex-set-darwin-x64@1.1.3", "", { "os": "darwin", "cpu": "x64" }, "sha512-dXmTqMgLYolJD/VhLpROc7JK46onrLEiywjeGfp8S0AeehHJYHr5Lf4C7GieOQotMJZ+6+Y85CcTTwO2FvJ1qQ=="],
+    "@stll/regex-set-darwin-x64": ["@stll/regex-set-darwin-x64@1.1.4", "", { "os": "darwin", "cpu": "x64" }, "sha512-DpE0rW3AgHqoX+x12SlCWlats3wdCw4Azg/pXDV+iHr6KRRCfc3bjttZB+0jHz0YKZN7TYdF4AzmiTK3KVj8dQ=="],
 
-    "@stll/regex-set-linux-arm64-gnu": ["@stll/regex-set-linux-arm64-gnu@1.1.3", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-91Q/tGFvLYHNJA4ELKXMRWz/SH5+GMjzVxsfzXASj96kb2TnWQuvxErTT7B6nTHIrYpaemL6oY1POZws1Nq1YQ=="],
+    "@stll/regex-set-linux-arm64-gnu": ["@stll/regex-set-linux-arm64-gnu@1.1.4", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-vBas26ZJcwTw7pGlNy6OGv7bWfiitLe5YLR3BHNQWc5pl+X17kl5UXzFp8gl9+MZgxxYEZWiXBu9OLlJtIlfnA=="],
 
-    "@stll/regex-set-linux-x64-gnu": ["@stll/regex-set-linux-x64-gnu@1.1.3", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-D2zsD8hKzjvfcp66rxeM9V3jVQQ+jtTx2R2OIN4jj/VJlEY0BJ+fFkTvefaq6OQOy/WnrzSFqfyNUIUM4LRAXw=="],
+    "@stll/regex-set-linux-x64-gnu": ["@stll/regex-set-linux-x64-gnu@1.1.4", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-MpYISF1kRuSbZibas6PzFGTjwVDGtLGjtgFb0OosT0fiJoJjtN3L9dAnc/3y+ixPuEQfS+am4BeL/v80ololiA=="],
 
-    "@stll/regex-set-wasm": ["@stll/regex-set-wasm@1.1.3", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-VytWw+CY0hPNS9Nji9/kqP4j8s6stxBrcgMTKoGrBIauFRtzD/zcOl16rLQmoabXvXiSFOc5h4HzG8wy8wFHig=="],
+    "@stll/regex-set-wasm": ["@stll/regex-set-wasm@1.1.4", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "peerDependencies": { "vite": ">=5 <10" }, "optionalPeers": ["vite"] }, "sha512-+fHmJxkAjzd3h84/0u6VyeBoL+D0FYwhkEiWrTdkr7loX2se1pTZHw+MAMHOTEUgBPHYNvX0I1nEbNcOa0d5lg=="],
 
-    "@stll/regex-set-wasm32-wasi": ["@stll/regex-set-wasm32-wasi@1.1.3", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-xy/c9eMr6UU77gfnK60HBGOkLdixrLJ1NKmLZ3OHgfPczZLuSTQbJ2poJlxMhUNODRSX7fXNbxhrBm4ie/ID5w=="],
+    "@stll/regex-set-wasm32-wasi": ["@stll/regex-set-wasm32-wasi@1.1.4", "", { "dependencies": { "@emnapi/core": "2.0.0-beta.6", "@emnapi/runtime": "2.0.0-beta.6", "@napi-rs/wasm-runtime": "1.3.0" }, "cpu": "none" }, "sha512-A1NBhbAs7UFLGc+XCfydctu/na3ImzMzTsU3SwB/2XKUUf7cYXWrN2oWhgt4o5PB6+xVuT7nLqX71dIcKcwKnw=="],
 
-    "@stll/regex-set-win32-x64-msvc": ["@stll/regex-set-win32-x64-msvc@1.1.3", "", { "os": "win32", "cpu": "x64" }, "sha512-EmhnCUVHnC48rtvHVZDxtMUn9vQ5bCAY6HJZKOtul73OFcuoJZHm+tbqWh6QwgdAUxR0+tgKYGY6b1Hft4sMBA=="],
+    "@stll/regex-set-win32-x64-msvc": ["@stll/regex-set-win32-x64-msvc@1.1.4", "", { "os": "win32", "cpu": "x64" }, "sha512-kRJZNPO6lYbhxfv6Uwh8i/QZtNsZaVCV2qwmlyqZCeQ1dyEVZ96Zuo426GldD1sFNFgB55wObquLklVfHm9jlQ=="],
 
     "@stll/typescript-config": ["@stll/typescript-config@0.10.0", "", {}, "sha512-GrfJvSSSQvy/m7hZkNKIf8XZaXsDhoj/Z7wcCMs6+fKrqtFCu7Wl4Dbg+N2s5EBbZt+vF4Ra2tpv6h2KiL/ssw=="],
 
